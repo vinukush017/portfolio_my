@@ -4,8 +4,10 @@ import { AdjustmentsHorizontalIcon, ChevronDownIcon, MoonIcon, SunIcon, XMarkIco
 const palettes = [
   { id: "ivory-yellow", name: "Ivory Yellow", swatch: "#ffc900", background: "#08090b", text: "#f5f3ef", dark: true },
   { id: "cobalt-pink", name: "Ocean Pink", swatch: "#ff2d95", background: "#0a0a0a", text: "#f7f9fc", dark: true },
+  { id: "ember-orange", name: "Ember Orange", swatch: "#ff8a3d", background: "#0f0d0b", text: "#f4efe9", dark: true },
   { id: "navy-red", name: "Royal Blue", swatch: "#bb232b", background: "#ffffff", text: "#20309a", dark: false },
   { id: "stone-lime", name: "Stone Teal", swatch: "#007f73", background: "#f3f2ee", text: "#0b0b0c", dark: false },
+  { id: "indigo-mist", name: "Indigo Mist", swatch: "#5b3fd6", background: "#f7f6fb", text: "#1e1b3a", dark: false },
 ] as const;
 
 export default function ThemeSettings() {

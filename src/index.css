@@ -890,3 +890,84 @@ p.type-body { max-width: 65ch; }
 .site-header a:not(.primary-action):hover {
   color: var(--theme-accent);
 }
+
+/* Ember Orange (dark): near-black base, warm charcoal cards, orange accent. */
+:root[data-palette="ember-orange"] {
+  color-scheme: dark;
+  --theme-secondary: #f4efe9;
+  --theme-accent: var(--accent);
+  --theme-on-accent: var(--site-background);
+  --primary: #ff8a3d;
+  --primary-rgb: 255 138 61;
+  --primary-light: #ffb07a;
+  --primary-light-rgb: 255 176 122;
+  --primary-dark: #f2711c;
+  --primary-dark-rgb: 242 113 28;
+  --accent: #ff8a3d;
+  --accent-rgb: 255 138 61;
+  --accent-light: #ffb07a;
+  --accent-light-rgb: 255 176 122;
+  --accent-dark: #f2711c;
+  --accent-dark-rgb: 242 113 28;
+  --site-on-accent: #0f0d0b;
+  --site-background: #0f0d0b;
+  --surface: 30 25 21;
+  --surface-elevated: 42 35 29;
+  --site-text-primary: #f4efe9;
+  --site-text-muted: #bdb3a8;
+  --site-text-subtle: #bdb3a8;
+  --site-divider: #3a3029;
+  --site-nav-surface: rgb(30 25 21 / 0.92);
+  --site-nav-surface-raised: rgb(30 25 21 / 0.98);
+  --site-nav-border: #3a3029;
+  --site-backdrop: rgb(0 0 0 / 0.65);
+  --site-footer-surface: #1e1915;
+  --site-glow-1: rgb(255 138 61 / 0.1);
+  --site-glow-2: rgb(255 138 61 / 0.07);
+  --site-glow-3: rgb(255 138 61 / 0.05);
+}
+
+/* Indigo Mist (light): soft white base, lavender cards, ink text, indigo accent. */
+:root[data-palette="indigo-mist"] {
+  color-scheme: light;
+  --theme-intro-text: #46435e;
+  --theme-heading: var(--theme-secondary);
+  --theme-secondary: #1e1b3a;
+  --theme-accent: #5b3fd6;
+  --theme-on-accent: #ffffff;
+  --primary: #5b3fd6;
+  --primary-rgb: 91 63 214;
+  --primary-light: #7259e0;
+  --primary-light-rgb: 114 89 224;
+  --primary-dark: #4a2fc0;
+  --primary-dark-rgb: 74 47 192;
+  --accent: #5b3fd6;
+  --accent-rgb: 91 63 214;
+  --accent-light: #5b3fd6;
+  --accent-light-rgb: 91 63 214;
+  --accent-dark: #4a2fc0;
+  --accent-dark-rgb: 74 47 192;
+  --site-on-accent: #ffffff;
+  --site-background: #f7f6fb;
+  --surface: 236 233 248;
+  --surface-elevated: 226 222 244;
+  --site-text-primary: #1e1b3a;
+  --site-text-muted: #514d6e;
+  --site-text-subtle: #5c5878;
+  --site-divider: rgb(30 27 58 / 0.14);
+  --site-nav-surface: rgb(236 233 248 / 0.92);
+  --site-nav-surface-raised: rgb(236 233 248 / 0.98);
+  --site-nav-border: var(--site-divider);
+  --site-nav-shadow: 0 8px 28px rgb(30 27 58 / 0.06);
+  --site-nav-shadow-raised: 0 10px 32px rgb(30 27 58 / 0.1);
+  --site-backdrop: rgb(30 27 58 / 0.2);
+  --site-footer-surface: #1e1b3a;
+  --site-glow-1: rgb(91 63 214 / 0.06);
+  --site-glow-2: rgb(91 63 214 / 0.04);
+  --site-glow-3: rgb(91 63 214 / 0.03);
+}
+
+:root[data-palette="ember-orange"] .section-heading::after,
+:root[data-palette="indigo-mist"] .section-heading::after {
+  background: var(--theme-accent);
+}

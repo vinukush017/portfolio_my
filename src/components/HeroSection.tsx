@@ -165,7 +165,7 @@ const HeroSection = () => {
               href="/Vinay_Kushwah_Resume_2025.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-resume group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border site-divider bg-surface/40 px-6 text-sm font-semibold site-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
+              className="hero-resume group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border site-divider bg-surface/40 px-6 text-sm font-semibold site-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
             >
               Download CV
               <span className="flex h-8 w-8 items-center justify-center rounded-full border site-divider transition-colors duration-200 group-hover:border-accent ">
