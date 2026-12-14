@@ -50,9 +50,9 @@ module.exports = {
       },
 
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui"],
-        heading: ["Space Grotesk", "ui-sans-serif", "system-ui"],
-        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["IBM Plex Sans", "ui-sans-serif", "system-ui"],
+        heading: ["IBM Plex Sans", "ui-sans-serif", "system-ui"],
+        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
       },
     },
   },

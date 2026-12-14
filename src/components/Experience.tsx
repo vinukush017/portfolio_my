@@ -14,7 +14,7 @@ type ExperienceItem = {
 
 const experiences: ExperienceItem[] = [
   {
-    company: "SYMBtechnologies",
+    company: "SYMB Technologies",
     location: "Noida, India",
     title: "Software Engineer",
     period: "Nov 2024 — Present",
@@ -95,19 +95,11 @@ const Experience = () => {
       className="site-divider border-b py-20 sm:py-24 lg:py-32"
     >
       <div className="section-shell">
-        <div id="experience-heading">
+        <div>
           <SectionHeader
-            subtitle="04 / Experience"
-            title={
-              <>
-                Building{" "}
-                <span className="heading-accent">
-                  Production
-                </span>{" "}
-                Software.
-              </>
-            }
-            description="My roles since 2021, from Node.js backend development to work across production APIs, databases, and React applications."
+            id="experience-heading"
+            title="Experience"
+            description="Node.js backend work since 2021, across production APIs, databases, and React."
           />
         </div>
 
@@ -119,15 +111,12 @@ const Experience = () => {
               data-current={experience.current || undefined}
               className="experience-entry grid gap-7 lg:grid-cols-12 lg:gap-10"
             >
-              {/* Number + Period */}
+              {/* Period */}
               <div className="lg:col-span-2">
                 <div className="flex items-center gap-3">
-                  <span className="font-sans text-xs font-medium text-theme-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
 
                   {experience.current && (
-                    <span className="experience-current inline-flex items-center gap-1.5 rounded-full border border-accent/25 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-theme-accent">
+                    <span className="experience-current inline-flex items-center gap-1.5 rounded-full border border-accent/25 px-2.5 py-1 text-xs font-semibold text-theme-accent">
                       <span
                         aria-hidden="true"
                         className="h-1.5 w-1.5 rounded-full bg-accent"
@@ -137,7 +126,7 @@ const Experience = () => {
                   )}
                 </div>
 
-                <p className="mt-4 font-sans text-xs uppercase leading-relaxed tracking-[0.12em] site-text-subtle">
+                <p className="mt-3 font-sans text-sm leading-relaxed site-text-muted first:mt-0">
                   {experience.period}
                 </p>
               </div>
@@ -171,12 +160,9 @@ const Experience = () => {
 
                 {/* Technology stack */}
                 <div className="mt-6">
-                  <p className="font-sans text-xs uppercase tracking-[0.1em] site-text-subtle">
-                    Technologies
-                  </p>
 
                   <ul className="flex flex-wrap gap-2 mt-3">
-                    {experience.stack.map((technology) => (
+                    {experience.stack.slice(0, 4).map((technology) => (
                       <li
                         key={technology}
                         className="rounded-full border site-divider bg-surface-elevated px-2.5 py-1 font-sans text-xs font-medium site-text-muted sm:text-xs"
@@ -190,9 +176,6 @@ const Experience = () => {
 
               {/* Contributions */}
               <div className="lg:col-span-6">
-                <p className="font-sans text-xs uppercase tracking-[0.1em] site-text-subtle">
-                  Selected contributions
-                </p>
 
                 <ul className="mt-4 space-y-4">
                   {experience.achievements.map((achievement) => (

@@ -1,13 +1,9 @@
 "use client";
 
-import { useId } from "react";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { ArrowDownIcon, MapPinIcon } from "@heroicons/react/24/outline";
 import { motion, useReducedMotion } from "framer-motion";
 import CtaButton from "./CtaButton";
-
-const CIRCULAR_TEXT =
-  "SOFTWARE ENGINEER • NODE.JS • REACT • TYPESCRIPT • AWS • ".repeat(2);
 
 const XIcon = ({ className }: { className?: string }) => (
   <svg
@@ -26,63 +22,6 @@ const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/azad__parinda__17", Icon: FaInstagram },
   { label: "X (Twitter)", href: "https://x.com/Vinay__17", Icon: XIcon },
 ] as const;
-
-const CircularText = ({
-  text,
-  size,
-  radius,
-  fontSize,
-  duration = 46,
-  direction = "cw",
-  reduceMotion,
-  className = "",
-}: {
-  text: string;
-  size: number;
-  radius: number;
-  fontSize: number;
-  duration?: number;
-  direction?: "cw" | "ccw";
-  reduceMotion: boolean;
-  className?: string;
-}) => {
-  const pathId = useId();
-  const cx = size / 2;
-  const cy = size / 2;
-  const d = `M ${cx},${cy - radius} a ${radius},${radius} 0 1,1 -0.01,0 z`;
-  const rotateTo = direction === "ccw" ? -360 : 360;
-
-  return (
-    <motion.svg
-      viewBox={`0 0 ${size} ${size}`}
-      className={className}
-      aria-hidden="true"
-      style={{ transformOrigin: "50% 50%" }}
-      animate={reduceMotion ? undefined : { rotate: rotateTo }}
-      transition={
-        reduceMotion
-          ? undefined
-          : { repeat: Infinity, ease: "linear", duration }
-      }
-    >
-      <defs>
-        <path id={pathId} d={d} />
-      </defs>
-
-      <text
-        fill="currentColor"
-        fontSize={fontSize}
-        letterSpacing="0.22em"
-        fontWeight={500}
-        className="font-mono uppercase"
-      >
-        <textPath href={`#${pathId}`} startOffset="0%">
-          {text}
-        </textPath>
-      </text>
-    </motion.svg>
-  );
-};
 
 const HeroSection = () => {
   const reduceMotion = useReducedMotion();
@@ -108,22 +47,10 @@ const HeroSection = () => {
       aria-labelledby="hero-title"
       className="site-divider site-text-primary relative overflow-hidden border-b"
     >
-      <div className="section-shell hero-layout relative grid min-h-[calc(100svh-4rem)] items-center gap-12 pb-14 pt-28 sm:pb-20 sm:pt-32 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-32">
+      <div className="section-shell hero-layout relative grid items-center gap-12 pb-6 pt-28 sm:pt-32 lg:grid-cols-12 lg:gap-10 lg:pt-32">
         {/* Left content */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           {/* Role */}
-          <motion.div
-            {...reveal(0.05)}
-            className="hero-role mb-7 flex flex-wrap items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.12em] site-text-muted"
-          >
-            <span className="site-text-muted">
-              Software Engineer
-            </span>
-
-            <span className="h-px w-8 bg-[var(--site-divider)]" />
-
-            <span>Node.js · TypeScript · React · AWS</span>
-          </motion.div>
 
           {/* Heading */}
           <motion.h1
@@ -131,10 +58,10 @@ const HeroSection = () => {
             {...reveal(0.12)}
             className="max-w-5xl font-heading type-hero text-theme-heading"
           >
-            I Build Scalable
+            Backend engineer making
             <br />
             <span className="text-theme-accent">
-              Web Systems.
+              Node.js APIs fast.
             </span>
           </motion.h1>
 
@@ -147,9 +74,8 @@ const HeroSection = () => {
             <span className="hero-name font-semibold text-theme-accent">
               Vinay Kushwah
             </span>
-            , a software engineer focused on Node.js backends, APIs, and
-            database performance, with experience building React interfaces
-            and cloud integrations.
+            : {years}+ years building Node.js APIs, tuning MongoDB
+            and PostgreSQL, and shipping the React front ends on top.
           </motion.p>
 
           {/* CTA buttons */}
@@ -162,25 +88,20 @@ const HeroSection = () => {
             </CtaButton>
 
             <a
-              href="/Vinay_Kushwah_Resume_2025.pdf"
+              href="/Vinay_Kushwah_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-resume group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border site-divider bg-surface/40 px-6 text-sm font-semibold site-text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
+              className="hero-resume group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border site-divider px-6 text-sm font-semibold site-text-primary transition-colors duration-200 hover:border-accent/50 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
             >
               Download CV
-              <span className="flex h-8 w-8 items-center justify-center rounded-full border site-divider transition-colors duration-200 group-hover:border-accent ">
-                <ArrowDownIcon className="h-4 w-4 transition-transform duration-200  group-hover:translate-y-0.5" />
-              </span>
+              <ArrowDownIcon aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
           </motion.div>
 
           {/* Social links */}
           <motion.div {...reveal(0.38)} className="hero-socials mt-8 sm:mt-10">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] site-text-subtle">
-              Follow me
-            </p>
 
-            <div className="mt-3 flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -214,39 +135,16 @@ const HeroSection = () => {
           className="hero-portrait relative mx-auto mt-4 w-full max-w-[400px] lg:col-span-5 lg:mx-0 lg:ml-auto lg:mt-0"
         >
           <div className="relative mx-auto aspect-square w-[calc(100%-3.5rem)] max-w-[320px] lg:w-[calc(100%-2rem)] lg:max-w-none">
-          {/* Outer circular text */}
-          <div className="pointer-events-none absolute -inset-7 select-none lg:-inset-8">
-            <CircularText
-              text={CIRCULAR_TEXT}
-              size={480}
-              radius={222}
-              fontSize={16}
-              duration={54}
-              direction="ccw"
-              reduceMotion={!!reduceMotion}
-              className="h-full w-full text-theme-accent"
-            />
-          </div>
-
-          {/* Solid outer ring */}
-          <div
-            className={`absolute inset-0 rounded-full border-2 border-accent/35 ${reduceMotion ? "" : "animate-spin-slow"
-              }`}
-          />
-
-          {/* Solid inner ring */}
-          <div
-            className={`absolute inset-5 rounded-full border border-accent/15 ${reduceMotion ? "" : "animate-spin-reverse"
-              }`}
-          />
+          {/* Ring */}
+          <div className="absolute inset-0 rounded-full border-2 border-accent/30" />
 
           {/* Profile image */}
-          <div className="absolute inset-9 overflow-hidden rounded-full border site-divider shadow-sm">
+          <div className="absolute inset-3 overflow-hidden rounded-full border site-divider shadow-sm">
             <img
-              src="/avatar-optimized.jpg"
-              alt="Vinay Kushwah, Software Engineer"
-              width={520}
-              height={520}
+              src="/avatar-clay.webp"
+              alt="3D clay-style avatar of Vinay Kushwah"
+              width={640}
+              height={640}
               fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover object-center"
@@ -258,18 +156,18 @@ const HeroSection = () => {
 
         <motion.dl {...reveal(0.42)} className="hero-facts lg:col-span-12" aria-label="At a glance">
           <div className="hero-fact">
-            <dd className="hero-fact-value">{years}<span>+</span></dd>
             <dt>Years experience</dt>
+            <dd className="hero-fact-value">{years}<span>+</span></dd>
           </div>
           <div className="hero-fact">
-            <dd className="hero-fact-value">5<span>+</span></dd>
-            <dt>Projects shipped</dt>
+            <dt>Currently at</dt>
+            <dd className="hero-fact-text">SYMB Technologies</dd>
           </div>
           <div className="hero-fact hero-fact-location">
             <MapPinIcon aria-hidden="true" className="h-4 w-4 shrink-0 site-text-muted" />
             <div>
-              <dd>Pune, India</dd>
               <dt>Based in</dt>
+              <dd>Pune, India</dd>
             </div>
           </div>
         </motion.dl>

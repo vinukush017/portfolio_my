@@ -11,6 +11,8 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
 
+const EMAIL = "vinay.kushwah89@gmail.com";
+
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mwpwglna";
 
 const contactLinks = [
@@ -57,6 +59,18 @@ const Contact: React.FC = () => {
           ease: [0.22, 1, 0.36, 1] as const,
         },
   });
+
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -107,19 +121,11 @@ const Contact: React.FC = () => {
       className="py-20 sm:py-24 lg:py-32"
     >
       <div className="section-shell">
-        <div id="contact-heading">
+        <div>
           <SectionHeader
-            subtitle="06 / Contact"
-            title={
-              <>
-                Let&rsquo;s Build Something{" "}
-                <span className="heading-accent">
-                  Useful
-                </span>
-                .
-              </>
-            }
-            description="Looking for a backend or full-stack engineer? I'm open to discussing roles and product work involving Node.js, React, databases, and integrations."
+            id="contact-heading"
+            title="Get in touch"
+            description="Open to backend and full-stack roles and product work in Node.js and React."
           />
         </div>
 
@@ -127,25 +133,25 @@ const Contact: React.FC = () => {
           {/* Contact information */}
           <motion.div
             {...reveal()}
-            className="contact-info order-2 lg:order-1 lg:col-span-5"
+            className="contact-info order-2 lg:col-span-5"
           >
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.12em] site-text-muted sm:text-xs">
-              A good conversation starts here
-            </p>
 
-            <a
-              href="mailto:vinay.kushwah89@gmail.com"
-              className="contact-email mt-4 block max-w-md font-heading text-xl font-semibold tracking-[-0.025em] text-theme-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent  min-[400px]:text-2xl sm:break-words sm:text-3xl"
-            >
-              vinay.kushwah89
-              <br className="hidden sm:block" />
-              @gmail.com
-            </a>
-
-            <p className="mt-5 max-w-md type-body site-text-muted">
-              The easiest way to reach me is by email. You can also find me on
-              LinkedIn and GitHub.
-            </p>
+            <p className="text-sm site-text-muted">Email</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="contact-email break-all text-lg font-semibold site-text-primary underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {EMAIL}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex min-h-11 items-center rounded-full border site-divider px-4 text-sm font-medium site-text-primary transition-colors hover:border-accent/50 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
 
             {/* External links */}
             <div className="mt-10 border-t border-gray-300 dark:border-white/15">
@@ -158,7 +164,7 @@ const Contact: React.FC = () => {
                   className="group grid grid-cols-[1fr_auto] items-center gap-3 border-b border-gray-300 py-5 text-sm transition-colors dark:border-white/15"
                 >
                   <span className="min-w-0">
-                    <span className="block font-sans text-xs uppercase tracking-[0.15em] site-text-subtle">
+                    <span className="block font-sans text-xs site-text-subtle">
                       {link.label}
                     </span>
 
@@ -191,23 +197,16 @@ const Contact: React.FC = () => {
             {...reveal(0.08)}
             onSubmit={handleSubmit}
             aria-label="Contact Vinay Kushwah"
-            className="contact-panel order-1 rounded-3xl border site-divider bg-surface p-5  sm:p-8 lg:order-2 lg:col-span-7 lg:p-9"
+            className="contact-panel order-1 rounded-3xl border site-divider bg-surface p-5  sm:p-8 lg:order-1 lg:col-span-7 lg:p-9"
           >
             {/* Form heading */}
             <div className="flex items-center justify-between pb-5 mb-8 border-b site-divider">
               <div>
-                <p className="font-sans text-xs uppercase tracking-[0.1em] site-text-muted">
-                  Send a message
-                </p>
 
                 <h3 className="mt-2 font-heading type-card-title text-theme-heading">
                   Start a conversation
                 </h3>
               </div>
-
-              <span className="hidden font-sans text-xs uppercase tracking-[0.14em] site-text-subtle sm:block">
-                MESSAGE / 01
-              </span>
             </div>
 
             {/* Name + Email */}
@@ -325,23 +324,19 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || submitted}
-                className="primary-action group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent pl-5 pr-1.5 text-sm font-semibold site-on-accent shadow-sm shadow-accent/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-md hover:shadow-accent/30 disabled:cursor-not-allowed disabled:translate-y-0 disabled:opacity-60 disabled:hover:bg-accent sm:w-auto"
+                className="primary-action group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold site-on-accent transition-colors duration-200 hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-accent sm:w-auto"
               >
                 {loading ? (
                   "Sending…"
                 ) : submitted ? (
                   <>
                     Message sent
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--site-background)] text-theme-accent">
-                      <CheckIcon className="h-4 w-4" />
-                    </span>
+                    <CheckIcon aria-hidden="true" className="h-4 w-4" />
                   </>
                 ) : (
                   <>
                     Send message
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--site-background)] text-theme-accent">
-                      <PaperAirplaneIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                    <PaperAirplaneIcon aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </>
                 )}
               </button>

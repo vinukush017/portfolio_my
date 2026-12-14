@@ -3,13 +3,15 @@ import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionHeaderProps {
   title: React.ReactNode;
+  /** Kept for compatibility; eyebrows are no longer rendered. */
   subtitle?: string;
+  id?: string;
   description?: string;
 }
 
 const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
-  subtitle,
+  id,
   description,
 }) => {
   const reduceMotion = useReducedMotion();
@@ -42,19 +44,12 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
   });
 
   return (
-    <div className="section-heading site-divider mb-10 grid gap-5 border-b pb-8 sm:mb-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-5 lg:items-end">
-      {subtitle && (
-        <motion.p
-          {...reveal(0)}
-          className="flex items-center gap-3 before:h-1.5 before:w-1.5 before:rounded-full before:bg-[var(--site-text-subtle)] font-mono text-xs font-medium uppercase tracking-[0.12em] site-text-muted lg:col-span-12"
-        >
-          {subtitle}
-        </motion.p>
-      )}
+    <div className="section-heading site-divider mb-10 grid gap-4 border-b pb-10 sm:mb-14 sm:pb-14">
 
       <motion.h2
+        id={id}
         {...reveal(0.06)}
-        className="font-heading type-section text-theme-heading lg:col-span-7"
+        className="font-heading type-section text-theme-heading text-balance"
       >
         {title}
       </motion.h2>
@@ -62,7 +57,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
       {description && (
         <motion.p
           {...reveal(0.12)}
-          className="max-w-[60ch] type-body site-text-muted lg:col-span-5 lg:justify-self-end"
+          className="max-w-[48ch] type-body site-text-muted text-pretty"
         >
           {description}
         </motion.p>

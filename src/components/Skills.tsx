@@ -3,7 +3,7 @@ import { FaAws, FaGitAlt, FaJs, FaNodeJs, FaReact } from "react-icons/fa";
 import {
   SiExpress,
   SiMongodb,
-  SiNextdotjs,
+  SiRedux,
   SiPostgresql,
   SiTailwindcss,
   SiTypescript,
@@ -60,8 +60,8 @@ const groups: SkillGroup[] = [
         icon: <SiTypescript />,
       },
       {
-        name: "Next.js",
-        icon: <SiNextdotjs />,
+        name: "Redux",
+        icon: <SiRedux />,
       },
       {
         name: "Tailwind CSS",
@@ -115,19 +115,10 @@ const Skills = () => {
       className="site-divider border-b py-20 sm:py-24 lg:py-32"
     >
       <div className="section-shell">
-        <div id="expertise-heading">
+        <div>
           <SectionHeader
-            subtitle="03 / Expertise"
-            title={
-              <>
-                Technology With a{" "}
-                <span className="heading-accent">
-                  Purpose
-                </span>
-                .
-              </>
-            }
-            description="The tools I use and the engineering problems I work on with them."
+            id="expertise-heading"
+            title="Tools"
           />
         </div>
 
@@ -155,9 +146,6 @@ const Skills = () => {
               {/* Group information */}
               <div className="expertise-heading">
                 <div className="flex items-center gap-3">
-                  <span className="font-sans text-xs font-medium text-theme-accent">
-                    {String(groupIndex + 1).padStart(2, "0")}
-                  </span>
 
                   <h3 className="font-heading type-card-title text-theme-heading">
                     {group.name}

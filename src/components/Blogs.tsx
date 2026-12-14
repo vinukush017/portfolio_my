@@ -67,18 +67,11 @@ const Blogs = () => {
       className="site-divider border-b py-20 sm:py-24 lg:py-32"
     >
       <div className="section-shell">
-        <div id="writing-heading">
+        <div>
           <SectionHeader
-            subtitle="05 / Writing"
-            title={
-              <>
-                <span className="heading-accent">
-                  Writing
-                </span>{" "}
-                On JavaScript and React.
-              </>
-            }
-            description="Guides to JavaScript fundamentals and React application structure, with examples you can work through."
+            id="writing-heading"
+            title="Writing"
+            description="Guides to JavaScript fundamentals and React app structure."
           />
         </div>
 
@@ -95,7 +88,7 @@ const Blogs = () => {
               >
                 {/* Meta */}
                 <div className="flex items-center justify-between gap-4">
-                  <p className="font-sans text-xs uppercase tracking-[0.1em] site-text-subtle sm:text-xs">
+                  <p className="font-sans text-xs site-text-subtle sm:text-xs">
                     {post.publishedAt ?? (isPublished ? "Published on Medium" : "Coming soon")}
                   </p>
 
@@ -119,7 +112,7 @@ const Blogs = () => {
                   className="flex flex-wrap gap-2 mt-6"
                   aria-label={`${post.title} topics`}
                 >
-                  {post.tags.map((tag) => (
+                  {post.tags.slice(0, 3).map((tag) => (
                     <li
                       key={tag}
                       className="rounded-full border site-divider bg-surface-elevated px-2.5 py-1 font-sans text-xs font-medium site-text-muted"
@@ -140,7 +133,7 @@ const Blogs = () => {
                           <button
                             type="button"
                             onClick={() => setActivePost(post)}
-                            className="text-sm font-semibold text-theme-accent transition-colors hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-theme-accent transition-colors hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
                           >
                             Preview
                           </button>
@@ -152,7 +145,7 @@ const Blogs = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Read ${post.title} on Medium`}
-                            className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-theme-accent transition-colors hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
+                            className="group/link inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-theme-accent transition-colors hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent "
                           >
                             Read article
                             <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -224,7 +217,7 @@ const Blogs = () => {
                   {/* Modal header */}
                   <div className="flex items-start justify-between gap-5 px-5 py-5 border-b site-divider sm:px-8 sm:py-6">
                     <div>
-                      <p className="font-sans text-xs uppercase tracking-[0.12em] site-text-muted">
+                      <p className="font-sans text-xs site-text-muted">
                         Article preview
                       </p>
 

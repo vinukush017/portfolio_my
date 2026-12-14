@@ -220,7 +220,7 @@ const Navbar = () => {
                 ease: [0.22, 1, 0.36, 1],
               }
         }
-        className="site-header pointer-events-none fixed inset-x-3 top-3 z-50 transition-all duration-300 sm:inset-x-4 sm:top-4"
+        className="site-header pointer-events-none fixed inset-x-0 top-3 z-50 transition-all duration-300 sm:top-4"
       >
         <nav
           aria-label="Primary navigation"

@@ -1,8 +1,8 @@
 export const SECTION_LINKS = [
-  { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "expertise", label: "Tools" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ] as const;

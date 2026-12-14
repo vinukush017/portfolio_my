@@ -76,7 +76,7 @@ const ScrollToTop = () => {
             duration: reduceMotion ? 0 : 0.2,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="fixed right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--site-background)] bg-[var(--theme-accent)] text-[var(--theme-on-accent)] shadow-lg transition-shadow hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-background)] sm:right-7"
+          className="fixed right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border site-divider bg-surface site-text-primary shadow-sm transition-colors hover:border-accent/50 hover:text-theme-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-background)] sm:right-7"
           style={{
             bottom: "calc(1.25rem + env(safe-area-inset-bottom))",
           }}

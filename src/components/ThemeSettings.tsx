@@ -5,7 +5,7 @@ const palettes = [
   { id: "ivory-yellow", name: "Ivory Yellow", swatch: "#ffc900", background: "#08090b", text: "#f5f3ef", dark: true },
   { id: "cobalt-pink", name: "Ocean Pink", swatch: "#ff2d95", background: "#0a0a0a", text: "#f7f9fc", dark: true },
   { id: "ember-orange", name: "Ember Orange", swatch: "#ff8a3d", background: "#0f0d0b", text: "#f4efe9", dark: true },
-  { id: "navy-red", name: "Royal Blue", swatch: "#bb232b", background: "#ffffff", text: "#20309a", dark: false },
+  { id: "navy-red", name: "Royal Blue", swatch: "#20309a", background: "#ffffff", text: "#20309a", dark: false },
   { id: "stone-lime", name: "Stone Teal", swatch: "#007f73", background: "#f3f2ee", text: "#0b0b0c", dark: false },
   { id: "indigo-mist", name: "Indigo Mist", swatch: "#5b3fd6", background: "#f7f6fb", text: "#1e1b3a", dark: false },
 ] as const;
@@ -82,7 +82,7 @@ export default function ThemeSettings() {
         aria-expanded={open}
         aria-controls="theme-settings"
         onClick={() => setOpen((value) => !value)}
-        className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-accent/30 bg-[var(--site-background)] text-theme-accent text-sm font-medium transition-colors hover:border-accent/60 sm:w-auto sm:px-3"
+        className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-transparent site-text-muted text-sm font-medium transition-colors hover:border-[var(--site-divider)] hover:text-[var(--site-text-primary)] sm:w-auto sm:px-3"
       >
         <AdjustmentsHorizontalIcon aria-hidden="true" className="h-[18px] w-[18px]" />
         <span className="hidden sm:inline">Theme</span>
@@ -92,8 +92,7 @@ export default function ThemeSettings() {
         <div id="theme-settings" role="region" aria-label="Theme settings" className="theme-settings-panel">
           <div className="theme-panel-heading">
             <div>
-              <span className="theme-eyebrow">YOUR SPACE, YOUR STYLE</span>
-              <h2 className="theme-panel-title">A little more you.</h2>
+              <h2 className="theme-panel-title">Theme</h2>
             </div>
             <button type="button" aria-label="Close theme settings" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} className="theme-close">
               <XMarkIcon aria-hidden="true" className="h-4 w-4" />
@@ -103,7 +102,7 @@ export default function ThemeSettings() {
           <div className="theme-appearance">
             <div className="theme-appearance-copy">
               <span className="theme-field-label">Appearance</span>
-              <span className="theme-current-mode">{isDark ? "After hours" : "Daylight"}</span>
+              <span className="theme-current-mode">{isDark ? "Dark" : "Light"}</span>
             </div>
             <button
               type="button"

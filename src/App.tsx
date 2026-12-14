@@ -23,13 +23,13 @@ function App() {
         >
           <HeroSection />
 
+          <Experience />
+
           <Projects />
 
           <AboutSection />
 
           <Skills />
-
-          <Experience />
 
           <Blogs />
 

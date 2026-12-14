@@ -1,28 +1,22 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 
 type CtaButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "link";
   external?: boolean;
   className?: string;
 } & Pick<AnchorHTMLAttributes<HTMLAnchorElement>, "onClick">;
 
 const baseClasses =
-  "group min-h-12 items-center gap-2.5 rounded-full pl-5 pr-1.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-background)]";
+  "group min-h-12 items-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--site-background)]";
 
 const variantClasses = {
-  primary:
-    "primary-action bg-accent site-on-accent shadow-sm hover:bg-accent-dark hover:shadow-md",
+  primary: "primary-action bg-accent site-on-accent hover:bg-accent-dark",
   secondary:
-    "border site-divider bg-surface/40 site-text-primary hover:border-accent/40 hover:bg-surface",
-};
-
-const circleClasses = {
-  primary: "bg-[var(--site-background)] text-theme-accent",
-  secondary:
-    "bg-surface-elevated group-hover:bg-accent/10",
+    "border site-divider site-text-primary hover:border-accent/50 hover:bg-surface",
+  link: "!min-h-11 !px-0 !rounded-md text-theme-accent underline-offset-4 hover:underline",
 };
 
 const CtaButton = ({
@@ -41,11 +35,11 @@ const CtaButton = ({
   >
     {children}
 
-    <span
-      className={`flex h-8 w-8 items-center justify-center rounded-full ${circleClasses[variant]}`}
-    >
-      <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-    </span>
+    {external ? (
+      <ArrowUpRightIcon aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    ) : (
+      <ArrowRightIcon aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+    )}
   </a>
 );
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import {
-  ChevronLeftIcon,
+  ArrowRightIcon, ChevronLeftIcon,
   ChevronRightIcon,
 } from "@heroicons/react/24/outline";
 import {
@@ -18,9 +18,43 @@ type Project = {
   images: string[];
   stack: string[];
   highlights: string[];
+  /** How the system fits together, built only from facts listed on the card. */
+  flow?: string[];
 };
 
 const projects: Project[] = [
+  {
+    title: "Car Daddy CRM",
+    category: "Customer management platform",
+    description:
+      "A vehicle and customer management platform combining JWT authentication, AWS S3 storage, and WhatsApp and email integrations.",
+    link: "https://www.cardaddys.co.uk/",
+    images: [],
+    stack: ["React", "Node.js", "MongoDB", "AWS S3", "JWT"],
+    flow: ["React app", "Node.js API (JWT)", "MongoDB", "AWS S3", "WhatsApp & email"],
+    highlights: [
+      "JWT authentication",
+      "AWS S3 integration",
+      "Customer management",
+      "WhatsApp & email integrations",
+    ],
+  },
+  {
+    title: "DropChat AI",
+    category: "AI chatbot platform",
+    description:
+      "A platform for turning documents into AI assistants, combining OpenAI integration with chatbot embedding for websites.",
+    link: "https://app.dropchat.co/",
+    images: [],
+    stack: ["OpenAI", "React", "Node.js", "MongoDB"],
+    flow: ["Documents", "Node.js API", "OpenAI", "Embeddable chatbot"],
+    highlights: [
+      "OpenAI integration",
+      "Document training",
+      "Embeddable chatbots",
+      "AI-powered conversations",
+    ],
+  },
   {
     title: "My Task Board",
     category: "Full-stack productivity application",
@@ -41,33 +75,24 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "Car Daddy CRM",
-    category: "Customer management platform",
+    title: "FactGully",
+    category: "Fact discovery platform",
     description:
-      "A vehicle and customer management platform combining JWT authentication, AWS S3 storage, and WhatsApp and email integrations.",
-    link: "https://www.cardaddys.co.uk/",
-    images: [],
-    stack: ["React", "Node.js", "MongoDB", "AWS S3", "JWT"],
-    highlights: [
-      "JWT authentication",
-      "AWS S3 integration",
-      "Customer management",
-      "WhatsApp & email integrations",
+      "A discovery platform for science, history, and everyday facts, with themed collections, content filtering, and a MongoDB-backed application.",
+    link: "https://fact-gully.vercel.app",
+    images: [
+      "/projects/fact-gully.webp",
+      "/projects/screencapture-fact-gully-vercel-app-filter.webp",
+      "/projects/screencapture-fact-gully-vercel-app-contact.webp",
+      "/projects/screencapture-fact-gully-vercel-app.webp",
+      "/projects/screencapture-fact-gully-vercel-app-about.webp",
     ],
-  },
-  {
-    title: "DropChat AI",
-    category: "AI chatbot platform",
-    description:
-      "A platform for turning documents into AI assistants, combining OpenAI integration with chatbot embedding for websites.",
-    link: "https://app.dropchat.co/",
-    images: [],
-    stack: ["OpenAI", "React", "Node.js", "MongoDB"],
+    stack: ["React", "Node.js", "MongoDB", "Tailwind CSS", "Vercel"],
     highlights: [
-      "OpenAI integration",
-      "Document training",
-      "Embeddable chatbots",
-      "AI-powered conversations",
+      "Content filtering",
+      "Responsive interface",
+      "MongoDB integration",
+      "Category-based discovery",
     ],
   },
   {
@@ -91,27 +116,6 @@ const projects: Project[] = [
       "Responsive UI",
       "Hindi content experience",
       "Reusable React components",
-    ],
-  },
-  {
-    title: "FactGully",
-    category: "Fact discovery platform",
-    description:
-      "A discovery platform for science, history, and everyday facts, with themed collections, content filtering, and a MongoDB-backed application.",
-    link: "https://fact-gully.vercel.app",
-    images: [
-      "/projects/fact-gully.webp",
-      "/projects/screencapture-fact-gully-vercel-app-filter.webp",
-      "/projects/screencapture-fact-gully-vercel-app-contact.webp",
-      "/projects/screencapture-fact-gully-vercel-app.webp",
-      "/projects/screencapture-fact-gully-vercel-app-about.webp",
-    ],
-    stack: ["React", "Node.js", "MongoDB", "Tailwind CSS", "Vercel"],
-    highlights: [
-      "Content filtering",
-      "Responsive interface",
-      "MongoDB integration",
-      "Category-based discovery",
     ],
   },
 ];
@@ -167,7 +171,6 @@ const ProjectCard = ({
 
   const hasImages = project.images.length > 0;
   const hasMultipleImages = project.images.length > 1;
-  const number = String(index + 1).padStart(2, "0");
 
   const showPreviousImage = () => {
     if (!hasImages) return;
@@ -202,27 +205,15 @@ const ProjectCard = ({
                 ease: [0.22, 1, 0.36, 1],
               }
         }
-        className="project-card group overflow-hidden"
+        className={`project-card group overflow-hidden${hasImages ? "" : " project-card-compact"}`}
       >
-      {/* Decorative project number, restored from the original card design. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 left-4 select-none font-heading text-[6rem] font-semibold leading-none text-theme-accent opacity-[0.06] sm:text-[8rem] lg:-top-8 lg:left-6 lg:text-[9rem]"
-      >
-        {number}
-      </span>
 
       {/* Project media */}
+      {hasImages && (
       <div className="project-media relative order-1 lg:order-2">
         <div className="relative overflow-hidden rounded-2xl border site-divider bg-surface">
-          <div className="project-preview-bar" aria-hidden="true">
-            <span className="project-window-dots"><i /><i /><i /></span>
-            <span>{new URL(project.link).hostname}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          </div>
           <div className="aspect-[16/11] overflow-hidden sm:aspect-[16/10]">
-            {hasImages ? (
-              <motion.img
+            <motion.img
                 key={`${project.title}-${imageIndex}`}
                 src={project.images[imageIndex]}
                 alt={`${project.title} screenshot ${imageIndex + 1}`}
@@ -231,25 +222,8 @@ const ProjectCard = ({
                 initial={reduceMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.25 }}
-                className="h-full w-full object-cover object-top"
+                className="h-full w-full object-cover object-left-top"
               />
-            ) : (
-              <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-surface px-8">
-                <div className="relative text-center">
-                  <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] site-text-muted">
-                    Selected work
-                  </p>
-
-                  <p className="mt-4 font-heading text-3xl font-semibold tracking-[-0.04em] site-text-primary sm:text-4xl">
-                    {project.title}
-                  </p>
-
-                  <p className="max-w-xs mx-auto mt-3 type-body site-text-muted">
-                    {project.category}
-                  </p>
-                </div>
-              </div>
-            )}
           </div>
 
           {hasMultipleImages && (
@@ -282,12 +256,13 @@ const ProjectCard = ({
           )}
         </div>
       </div>
+      )}
 
       {/* Project information */}
       <div className="project-information relative z-10 order-2 lg:order-1">
         {/* Metadata */}
-        <p className="font-sans text-xs font-medium uppercase tracking-[0.12em] site-text-muted sm:text-xs">
-          <span className="mr-3 font-mono site-text-subtle">{number}</span>{project.category}
+        <p className="font-sans text-xs font-medium site-text-muted sm:text-xs">
+          {project.category}
         </p>
 
         {/* Title */}
@@ -299,6 +274,17 @@ const ProjectCard = ({
         <p className="mt-4 type-body site-text-muted ">
           {project.description}
         </p>
+
+        {project.flow && (
+          <ol aria-label={`How ${project.title} fits together`} className="project-flow mt-5">
+            {project.flow.map((step, i) => (
+              <li key={step}>
+                {i > 0 && <ArrowRightIcon aria-hidden="true" className="h-3.5 w-3.5 site-text-subtle" />}
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        )}
 
         {/* Highlights */}
         <ul className="grid grid-cols-1 gap-2 mt-5 min-[480px]:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
@@ -319,7 +305,7 @@ const ProjectCard = ({
 
         {/* Technologies */}
         <div className="flex flex-wrap gap-2 mt-6">
-          {project.stack.map((technology) => (
+          {project.stack.slice(0, 4).map((technology) => (
             <span
               key={technology}
               className="rounded-full border site-divider bg-surface-elevated px-2.5 py-1 font-sans text-xs font-medium site-text-muted sm:text-xs"
@@ -331,8 +317,8 @@ const ProjectCard = ({
 
         {/* Actions */}
         <div className="mt-7">
-          <CtaButton href={project.link} external variant={index === 0 ? "primary" : "secondary"} className="inline-flex">
-            View Live Project
+          <CtaButton href={project.link} external variant="link" className="inline-flex">
+            Visit live site
           </CtaButton>
         </div>
       </div>
@@ -349,19 +335,11 @@ const Projects: React.FC = () => {
       className="site-divider border-b py-20 sm:py-24 lg:py-32"
     >
       <div className="section-shell">
-        <div id="projects-heading">
+        <div>
           <SectionHeader
-            subtitle="01 / Selected Work"
-            title={
-              <>
-                Projects Built{" "}
-                <span className="heading-accent">
-                  Around Real Problems
-                </span>
-                .
-              </>
-            }
-            description="Selected applications showing my work with data-backed interfaces, authentication, cloud storage, and AI integrations."
+            id="projects-heading"
+            title="Projects"
+            description="Selected apps with authentication, cloud storage, and AI integrations."
           />
         </div>
 
